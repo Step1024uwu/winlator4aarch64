@@ -19,12 +19,20 @@ def write_new(path: str, content: str) -> None:
 # Use a distinct package id so Rootlator can coexist with the original Winlator.
 replace_once(
     "build.gradle",
-    """        mavenCentral()
+    """allprojects {
+    repositories {
+        mavenCentral()
         google()
+    }
+}
 """,
-    """        mavenCentral()
+    """allprojects {
+    repositories {
+        mavenCentral()
         google()
         maven { url 'https://jitpack.io' }
+    }
+}
 """
 )
 
