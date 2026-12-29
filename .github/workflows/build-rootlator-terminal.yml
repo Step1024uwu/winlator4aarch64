@@ -19,6 +19,13 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Checkout Termux terminal libraries
+        uses: actions/checkout@v4
+        with:
+          repository: termux/termux-app
+          ref: v0.118.0
+          path: termux-app
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
