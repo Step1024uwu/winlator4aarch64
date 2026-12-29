@@ -17,27 +17,31 @@ def write_new(path: str, content: str) -> None:
     file.write_text(content, encoding="utf-8")
 
 # Use a distinct package id so Rootlator can coexist with the original Winlator.
-replace_once(
-    "gradle.properties",
-    """android.enableJetifier=true
-""",
-    """android.enableJetifier=true
-minSdkVersion=24
-targetSdkVersion=28
-ndkVersion=24.0.8215888
-compileSdkVersion=34
-"""
-)
+properties_file = Path("gradle.properties")
+properties = properties_file.read_text(encoding="utf-8").splitlines()
+required_properties = {
+    "minSdkVersion": "24",
+    "targetSdkVersion": "28",
+    "ndkVersion": "24.0.8215888",
+    "compileSdkVersion": "34",
+}
+for key, value in required_properties.items():
+    matching_lines = [i for i, line in enumerate(properties) if line.startswith(key + "=")]
+    if matching_lines:
+        properties[matching_lines[-1]] = key + "=" + value
+    else:
+        properties.append(key + "=" + value)
+properties_file.write_text("\\n".join(properties) + "\\n", encoding="utf-8")
 
-replace_once(
-    "settings.gradle",
-    """include ':app'
-""",
-    """include ':app', ':terminal-emulator', ':terminal-view'
-project(':terminal-emulator').projectDir = new File(settingsDir, '../termux-app/terminal-emulator')
-project(':terminal-view').projectDir = new File(settingsDir, '../termux-app/terminal-view')
-"""
-)
+settings_file = Path("settings.gradle")
+settings = settings_file.read_text(encoding="utf-8")
+if ":terminal-emulator" not in settings:
+    settings_file.write_text(
+        "include ':app', ':terminal-emulator', ':terminal-view'\\n" +
+        "project(':terminal-emulator').projectDir = new File(settingsDir, '../termux-app/terminal-emulator')\\n" +
+        "project(':terminal-view').projectDir = new File(settingsDir, '../termux-app/terminal-view')\\n",
+        encoding="utf-8"
+    )
 
 replace_once(
     "app/build.gradle",
