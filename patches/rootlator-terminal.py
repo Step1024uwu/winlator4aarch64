@@ -31,15 +31,15 @@ for key, value in required_properties.items():
         properties[matching_lines[-1]] = key + "=" + value
     else:
         properties.append(key + "=" + value)
-properties_file.write_text("\\n".join(properties) + "\\n", encoding="utf-8")
+properties_file.write_text("\n".join(properties) + "\n", encoding="utf-8")
 
 settings_file = Path("settings.gradle")
 settings = settings_file.read_text(encoding="utf-8")
 if ":terminal-emulator" not in settings:
     settings_file.write_text(
-        "include ':app', ':terminal-emulator', ':terminal-view'\\n" +
-        "project(':terminal-emulator').projectDir = new File(settingsDir, '../termux-app/terminal-emulator')\\n" +
-        "project(':terminal-view').projectDir = new File(settingsDir, '../termux-app/terminal-view')\\n",
+        "include ':app', ':terminal-emulator', ':terminal-view'\n" +
+        "project(':terminal-emulator').projectDir = new File(settingsDir, '../termux-app/terminal-emulator')\n" +
+        "project(':terminal-view').projectDir = new File(settingsDir, '../termux-app/terminal-view')\n",
         encoding="utf-8"
     )
 
