@@ -45,6 +45,22 @@ source = source.replace(
     "/data/adb/magisk/busybox chroot \\\"$ROOT\\\" \\\"$LINUX_SHELL\\\" -l;",
     "/data/adb/magisk/busybox chroot \\\"$ROOT\\\" \\\"$LINUX_SHELL\\\" $LINUX_ARGS;",
 )
+source = source.replace(
+    "        @Override public void setTerminalShellPid(@NonNull TerminalSession session, int pid) { }\n",
+    "",
+    1
+)
+source = source.replace(
+    "        @Override public boolean hasLogLevelDebug() { return false; }\n",
+    "",
+    1
+)
+source = source.replace(
+    "        @Override public boolean hasLogLevelVerbose() { return false; }\n",
+    "",
+    1
+)
+
 path.write_text(source, encoding="utf-8")
 
 print("Terminal activity adjustments applied.")
