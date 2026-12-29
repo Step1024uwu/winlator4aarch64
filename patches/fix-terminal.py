@@ -87,13 +87,13 @@ source = source.replace(
 
 proguard = Path("app/proguard-rules.pro")
 rules = proguard.read_text(encoding="utf-8")
-jni_rule = "\\n-keep class com.termux.terminal.JNI { *; }\\n"
+jni_rule = "\n-keep class com.termux.terminal.JNI { *; }\n"
 if "com.termux.terminal.JNI" not in rules:
     proguard.write_text(rules.rstrip() + jni_rule, encoding="utf-8")
 
 source = source.replace(
     "        terminalView.setTerminalViewClient(new ViewClient());",
-    "        terminalView.setTerminalViewClient(new ViewClient());\\n        terminalView.setTextSize(14);",
+    "        terminalView.setTerminalViewClient(new ViewClient());\n        terminalView.setTextSize(14);",
     1
 )
 
