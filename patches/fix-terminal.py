@@ -61,6 +61,36 @@ source = source.replace(
     1
 )
 
+source = source.replace(
+    """    @Override
+    protected void onDestroy() {
+        if (terminalSession != null && terminalSession.isRunning()) {
+            terminalSession.write(new byte[] {4}, 0, 1);
+            TerminalSession session = terminalSession;
+            new Handler().postDelayed(() -> {
+                if (session.isRunning()) session.finishIfRunning();
+            }, 300);
+        }
+        super.onDestroy();
+    }
+""",
+    """    @Override
+    protected void onDestroy() {
+        if (terminalSession != null && terminalSession.getPid() > 0) {
+            terminalSession.write(new byte[] {4}, 0, 1);
+        }
+        super.onDestroy();
+    }
+""",
+    1
+)
+
+proguard = Path("app/proguard-rules.pro")
+rules = proguard.read_text(encoding="utf-8")
+jni_rule = "\\n-keep class com.termux.terminal.JNI { *; }\\n"
+if "com.termux.terminal.JNI" not in rules:
+    proguard.write_text(rules.rstrip() + jni_rule, encoding="utf-8")
+
 path.write_text(source, encoding="utf-8")
 
 print("Terminal activity adjustments applied.")
