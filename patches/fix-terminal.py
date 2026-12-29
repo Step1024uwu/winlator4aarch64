@@ -91,6 +91,12 @@ jni_rule = "\\n-keep class com.termux.terminal.JNI { *; }\\n"
 if "com.termux.terminal.JNI" not in rules:
     proguard.write_text(rules.rstrip() + jni_rule, encoding="utf-8")
 
+source = source.replace(
+    "        terminalView.setTerminalViewClient(new ViewClient());",
+    "        terminalView.setTerminalViewClient(new ViewClient());\\n        terminalView.setTextSize(14);",
+    1
+)
+
 path.write_text(source, encoding="utf-8")
 
 print("Terminal activity adjustments applied.")
