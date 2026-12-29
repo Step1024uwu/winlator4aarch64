@@ -18,21 +18,24 @@ def write_new(path: str, content: str) -> None:
 
 # Use a distinct package id so Rootlator can coexist with the original Winlator.
 replace_once(
-    "build.gradle",
-    """allprojects {
-    repositories {
-        mavenCentral()
-        google()
-    }
-}
+    "gradle.properties",
+    """android.enableJetifier=true
 """,
-    """allprojects {
-    repositories {
-        mavenCentral()
-        google()
-        maven { url 'https://jitpack.io' }
-    }
-}
+    """android.enableJetifier=true
+minSdkVersion=24
+targetSdkVersion=28
+ndkVersion=24.0.8215888
+compileSdkVersion=34
+"""
+)
+
+replace_once(
+    "settings.gradle",
+    """include ':app'
+""",
+    """include ':app', ':terminal-emulator', ':terminal-view'
+project(':terminal-emulator').projectDir = new File(settingsDir, '../termux-app/terminal-emulator')
+project(':terminal-view').projectDir = new File(settingsDir, '../termux-app/terminal-view')
 """
 )
 
@@ -57,7 +60,7 @@ replace_once(
     """    implementation 'org.apache.commons:commons-compress:1.20'
 """,
     """    implementation 'org.apache.commons:commons-compress:1.20'
-    implementation 'com.github.termux.termux-app:terminal-view:0.118.0'
+    implementation project(':terminal-view')
 """
 )
 
